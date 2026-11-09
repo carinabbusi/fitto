@@ -1,4 +1,9 @@
-<p align="center"><img src="docs/img/logo.png" alt="Fitto" width="260"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/logo-branco.png">
+    <img src="docs/img/logo.png" alt="Fitto" width="260">
+  </picture>
+</p>
 
 <p align="center"><b>Seu tamanho certo, em qualquer loja.</b></p>
 
