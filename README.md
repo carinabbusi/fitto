@@ -1,6 +1,6 @@
-# Fitto
+<p align="center"><img src="docs/img/logo.png" alt="Fitto" width="260"></p>
 
-**Seu tamanho certo, em qualquer loja.**
+<p align="center"><b>Seu tamanho certo, em qualquer loja.</b></p>
 
 Fitto é um sistema de medidas pessoais. A consumidora cadastra uma única vez suas medidas (busto, tórax, cintura, quadril, coxa e número de calçado) e recebe um **código de acesso**. Qualquer loja online pode consultar essas medidas pelo código, por meio de uma **API REST**, e sugerir o tamanho certo.
 
@@ -64,7 +64,15 @@ Abra http://127.0.0.1:8000 e a documentação da API em http://127.0.0.1:8000/do
 
 - [Requisitos e User Stories](docs/requisitos-e-user-stories.md)
 - [EAP](docs/img/eap.png) · [Roadmap](docs/img/roadmap.png) · [Modelo do banco](docs/img/er.png)
-- Protótipos: [telas 1 a 3](docs/img/telas-1.png) · [telas 4 a 6](docs/img/telas-2.png) · [portal do lojista](docs/img/telas-3.png)
+- [Protótipo no Figma](https://www.figma.com/design/glQb2EDrfOHCDmRJSq0SWf/Fitto)
+
+## Telas
+
+| Boas-vindas | Login | Painel | Excluir |
+|---|---|---|---|
+| <img src="docs/img/telas/01-boas-vindas.png" width="180"> | <img src="docs/img/telas/03-login.png" width="180"> | <img src="docs/img/telas/05-painel.png" width="180"> | <img src="docs/img/telas/06-excluir.png" width="180"> |
+
+<img src="docs/img/telas/07-portal-lojista.png" alt="Portal do lojista" width="720">
 
 ## Evolução futura
 
