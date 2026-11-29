@@ -142,3 +142,36 @@ Como **consumidora**, eu quero **ver uma silhueta desenhada a partir das minhas 
 Critérios de aceite:
 - O painel exibe uma silhueta 2D cujas larguras de busto, cintura e quadril são proporcionais às medidas
 - Ao editar as medidas, a silhueta é atualizada
+
+## Atualizações da Fase 2
+
+Todas as user stories acima foram implementadas. Ajustes feitos durante o desenvolvimento:
+
+| US | Ajuste |
+|---|---|
+| US01 | Erros exibidos em cada campo e aceite dos termos de uso (LGPD) obrigatório |
+| US02 | Sessão mantida por cookie HttpOnly com token JWT válido por 7 dias |
+| US03 | Botão Sair em Minha conta; a tela de login confirma a saída |
+| US04 | Aceita vírgula ou ponto como separador decimal |
+| US05 | Mensagens de campo obrigatório, apenas números e valor fora da faixa |
+| US06 | Código sem caracteres parecidos (0/O, 1/I/L) |
+| US09 | Exige a senha para confirmar a exclusão |
+| US10 | Retorna 422 para formato inválido, aceita minúsculas e registra cada consulta |
+| US11 | Página de documentação própria, além do Swagger |
+| US12 | Tela de confirmação; códigos antigos ficam guardados como revogados |
+
+### US15 Testar código no portal (nova)
+
+Como **lojista**, eu quero **testar um código no portal**, para **ver o retorno antes de integrar a API**.
+
+Critérios de aceite:
+- Com código válido, o portal mostra as medidas
+- Com código inválido ou revogado, aparece a mensagem de código não encontrado
+
+### US16 Minha conta (nova)
+
+Como **consumidora**, eu quero **uma área com meus dados**, para **sair ou excluir minha conta**.
+
+Critérios de aceite:
+- A tela mostra nome e e-mail
+- A partir dela consigo sair e excluir a conta
