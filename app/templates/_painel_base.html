@@ -1,0 +1,33 @@
+{% extends "_app.html" %}
+{% set aba = 'inicio' %}
+{% block conteudo %}
+<main class="conteudo" style="padding-top:0">
+  {% if aviso %}
+  <div class="alerta ok">{{ 'Novo código gerado. O anterior não funciona mais.' if request.query_params.get('novo') else 'Medidas salvas.' }}</div>
+  {% endif %}
+  <section class="cartao-codigo">
+    <small>Seu código Fitto</small>
+    <div class="codigo" id="codigo">{{ codigo.codigo }}</div>
+    <div class="acoes">
+      <button type="button" class="link" data-copiar="{{ codigo.codigo }}">Copiar</button>
+      <a href="/codigo/novo" class="link">Gerar novo</a>
+    </div>
+  </section>
+  <div class="secao-topo"><span class="rotulo-sec">Minhas medidas</span><a href="/medidas" class="link">Editar</a></div>
+  <div class="medidas-bloco">
+    {{ silhueta(medidas, altura=210) }}
+    <div class="medidas-grade">
+      <div class="medida"><small>Busto</small><b>{{ medidas.busto_cm|cm }} cm</b></div>
+      <div class="medida"><small>Tórax</small><b>{{ medidas.torax_cm|cm }} cm</b></div>
+      <div class="medida"><small>Cintura</small><b>{{ medidas.cintura_cm|cm }} cm</b></div>
+      <div class="medida"><small>Quadril</small><b>{{ medidas.quadril_cm|cm }} cm</b></div>
+      <div class="medida"><small>Coxa</small><b>{{ medidas.coxa_cm|cm }} cm</b></div>
+      <div class="medida"><small>Calçado</small><b>{{ medidas.numero_calcado }}</b></div>
+    </div>
+  </div>
+  <p class="nota" style="font-size:12px">Atualizadas em {{ medidas.atualizado_em.strftime('%d/%m/%Y') }}</p>
+  <div class="espaco"></div>
+  <a href="/medidas/excluir" class="link perigo" style="text-align:center;margin-top:24px">Excluir minhas medidas</a>
+</main>
+<div class="copiado">CÓDIGO COPIADO</div>
+{% endblock %}

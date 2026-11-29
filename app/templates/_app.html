@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block corpo %}
+<div class="app">
+  {% block topo %}
+  <header class="topo">
+    <a href="/painel"><img src="{{ url_for('static', path='img/logo.svg') }}" alt="Fitto" class="logo"></a>
+    <a href="/conta" class="nome">{{ usuario.nome.split()[0] }}</a>
+  </header>
+  {% endblock %}
+  {% block conteudo %}{% endblock %}
+  {% block nav %}
+  <nav class="nav">
+    <a href="/painel" class="{{ 'ativo' if aba == 'inicio' }}">Início</a>
+    <a href="/lojistas">Lojas</a>
+    <a href="/conta" class="{{ 'ativo' if aba == 'conta' }}">Conta</a>
+  </nav>
+  {% endblock %}
+</div>
+{% block extra %}{% endblock %}
+{% endblock %}

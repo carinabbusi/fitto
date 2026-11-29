@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_campos.html" import campo %}
+{% block titulo %}{{ 'Editar medidas' if editando else 'Suas medidas' }} · Fitto{% endblock %}
+{% block corpo %}
+<div class="app">
+  <div class="topo-simples">
+    <a href="{{ '/painel' if editando else '/conta' }}" class="voltar" aria-label="Voltar">←</a>
+    <img src="{{ url_for('static', path='img/logo.svg') }}" alt="Fitto" class="logo">
+    <span style="width:24px"></span>
+  </div>
+  <form method="post" action="/medidas" class="conteudo" novalidate>
+    <h1>{{ 'Editar medidas' if editando else 'Suas medidas' }}</h1>
+    <p class="sub">
+      {% if editando %}Atualize o que mudou. Seu código continua o mesmo.{% else %}Use uma fita métrica, sem apertar. Todas em centímetros.{% endif %}
+    </p>
+    {% if request.query_params.get('excluidas') %}<div class="alerta ok">Suas medidas foram excluídas e o código antigo não funciona mais.</div>{% endif %}
+    <div class="grade-2">
+      {% for nome in FAIXAS %}
+      {% set minimo, maximo = FAIXAS[nome] %}
+      {{ campo(nome, ROTULOS[nome], valor=dados[nome], erro=erros.get(nome), unidade=('BR' if nome == 'numero_calcado' else 'CM'),
+               extra='inputmode="decimal" required placeholder="' ~ minimo ~ ' a ' ~ maximo ~ '"') }}
+      {% endfor %}
+    </div>
+    <details class="alerta" style="margin-top:22px">
+      <summary style="cursor:pointer">Não sabe medir? <u>Veja o guia rápido</u></summary>
+      <ul style="margin:10px 0 0 18px;line-height:1.7;font-weight:300">
+        <li><b>Busto:</b> na parte mais cheia do peito.</li>
+        <li><b>Tórax:</b> logo abaixo do busto.</li>
+        <li><b>Cintura:</b> na parte mais fina do tronco.</li>
+        <li><b>Quadril:</b> na parte mais larga, passando pelos glúteos.</li>
+        <li><b>Coxa:</b> na parte mais larga, perto da virilha.</li>
+      </ul>
+    </details>
+    <div class="espaco"></div>
+    <button class="btn" type="submit">{{ 'Salvar alterações' if editando else 'Salvar e gerar código' }}</button>
+    {% if editando %}<a href="/painel" class="btn contorno">Cancelar</a>{% endif %}
+  </form>
+</div>
+{% endblock %}
