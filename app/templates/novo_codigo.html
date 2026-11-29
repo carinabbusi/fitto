@@ -1,0 +1,13 @@
+{% extends "_painel_base.html" %}
+{% block titulo %}Gerar novo código · Fitto{% endblock %}
+{% block extra %}
+<div class="fundo-escuro">
+  <form class="folha" method="post" action="/codigo/novo">
+    <div class="aviso" style="color:var(--ink)">NOVO CÓDIGO</div>
+    <h2>Gerar um novo código?</h2>
+    <p class="sub" style="margin-top:6px">O código <b>{{ codigo.codigo }}</b> vai parar de funcionar e as lojas que o usam perdem o acesso às suas medidas. Suas medidas continuam salvas.</p>
+    <button class="btn" type="submit">Sim, gerar novo</button>
+    <a href="/painel" class="btn contorno">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

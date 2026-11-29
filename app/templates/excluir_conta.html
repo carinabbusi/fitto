@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_campos.html" import campo %}
+{% block titulo %}Excluir conta · Fitto{% endblock %}
+{% block corpo %}
+<div class="app">
+  <div class="topo-simples">
+    <a href="/conta" class="voltar" aria-label="Voltar">←</a>
+    <img src="{{ url_for('static', path='img/logo.svg') }}" alt="Fitto" class="logo">
+    <span style="width:24px"></span>
+  </div>
+  <form method="post" action="/conta/excluir" class="conteudo">
+    <div class="rotulo-sec" style="color:var(--err);margin-top:26px">Atenção</div>
+    <h1 style="margin-top:8px">Excluir minha conta</h1>
+    <p class="sub">Isso apaga de forma definitiva sua conta, suas medidas e todos os seus códigos. As lojas perdem o acesso imediatamente e não é possível desfazer.</p>
+    <ul class="sub" style="margin:16px 0 0 18px;line-height:1.8">
+      <li>Conta de {{ usuario.email }}</li>
+      <li>{{ 'Medidas e código ' ~ (usuario.medidas.codigos|selectattr('ativo')|map(attribute='codigo')|first) if usuario.medidas else 'Nenhuma medida cadastrada' }}</li>
+    </ul>
+    {{ campo("senha", "Confirme sua senha", tipo="password", erro=erro, extra='autocomplete="current-password" required', mostrar=True) }}
+    <div class="espaco"></div>
+    <button class="btn perigo" type="submit">Excluir conta definitivamente</button>
+    <a href="/conta" class="btn contorno">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

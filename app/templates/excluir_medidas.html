@@ -1,0 +1,13 @@
+{% extends "_painel_base.html" %}
+{% block titulo %}Excluir medidas · Fitto{% endblock %}
+{% block extra %}
+<div class="fundo-escuro">
+  <form class="folha" method="post" action="/medidas/excluir">
+    <div class="aviso">ATENÇÃO</div>
+    <h2>Excluir suas medidas?</h2>
+    <p class="sub" style="margin-top:6px">O código <b>{{ codigo.codigo }}</b> vai parar de funcionar em todas as lojas. Essa ação não pode ser desfeita.</p>
+    <button class="btn perigo" type="submit">Sim, excluir</button>
+    <a href="/painel" class="btn contorno">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

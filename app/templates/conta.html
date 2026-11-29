@@ -1,0 +1,21 @@
+{% extends "_app.html" %}
+{% set aba = 'conta' %}
+{% block titulo %}Minha conta · Fitto{% endblock %}
+{% block conteudo %}
+<main class="conteudo" style="padding-top:0">
+  <h1>Minha conta</h1>
+  <div class="dado"><small>Nome</small><p>{{ usuario.nome }}</p></div>
+  <div class="dado"><small>E-mail</small><p>{{ usuario.email }}</p></div>
+  <div class="dado"><small>Uso anônimo das medidas</small><p>{{ 'Permitido' if usuario.consentimento_dados else 'Não permitido' }}</p></div>
+  <div class="lista-conta">
+    <a class="item" href="/medidas">{{ 'Editar medidas' if usuario.medidas else 'Cadastrar medidas' }} <span>›</span></a>
+    {% if usuario.medidas %}<a class="item" href="/codigo/novo">Gerar novo código <span>›</span></a>{% endif %}
+    <a class="item" href="/lojistas">Como as lojas usam o Fitto <span>›</span></a>
+  </div>
+  <form method="post" action="/logout" style="margin-top:28px">
+    <button class="btn contorno" type="submit">Sair da conta</button>
+  </form>
+  <div class="espaco"></div>
+  <a href="/conta/excluir" class="link perigo" style="text-align:center;margin-top:26px">Excluir minha conta</a>
+</main>
+{% endblock %}
