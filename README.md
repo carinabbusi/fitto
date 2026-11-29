@@ -15,8 +15,8 @@ Projeto da Disciplina Integradora de Desenvolvimento de Projetos, curso de Anál
 
 | Fase | Conteúdo | Status |
 |---|---|---|
-| Fase 1 | Modelagem: requisitos, user stories, EAP, roadmap, tecnologias, protótipos e banco de dados | ✅ Entregue |
-| Fase 2 | Backend, frontend, testes, deploy e documentação da API | ✅ Entregue |
+| Fase 1 | Modelagem: requisitos, user stories, EAP, roadmap, tecnologias, protótipos e banco de dados | Entregue |
+| Fase 2 | Backend, frontend, testes, deploy e documentação da API | Entregue |
 
 ## Acesse online
 
