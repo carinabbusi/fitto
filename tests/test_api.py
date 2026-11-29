@@ -1,4 +1,4 @@
-from tests.conftest import codigo_atual
+from tests.conftest import cadastrar, codigo_atual
 
 
 def test_health(client):
@@ -66,3 +66,10 @@ def test_documentacao_e_swagger(client):
 
 def test_pagina_inexistente(client):
     assert client.get("/nao-existe").status_code == 404
+
+
+def test_portal_tem_caminho_de_volta_para_o_app(client):
+    assert "SOU CLIENTE" in client.get("/lojistas").text
+    cadastrar(client)
+    assert "VOLTAR AO APP" in client.get("/lojistas").text
+    assert "VOLTAR AO APP" in client.get("/lojistas/documentacao").text

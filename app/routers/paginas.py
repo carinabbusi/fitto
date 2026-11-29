@@ -21,7 +21,9 @@ def inicio(request: Request, usuario=Depends(usuario_opcional)):
 
 
 @router.get("/lojistas")
-def lojistas(request: Request, codigo: str = "", db: Session = Depends(get_db)):
+def lojistas(
+    request: Request, codigo: str = "", db: Session = Depends(get_db), usuario=Depends(usuario_opcional)
+):
     codigo = codigo.strip().upper()
     resultado, erro = None, None
     if codigo:
@@ -36,11 +38,11 @@ def lojistas(request: Request, codigo: str = "", db: Session = Depends(get_db)):
             else:
                 resultado = registro.medidas
     return templates.TemplateResponse(
-        request, "lojistas.html", {"codigo": codigo, "resultado": resultado, "erro": erro}
+        request, "lojistas.html", {"codigo": codigo, "resultado": resultado, "erro": erro, "usuario": usuario}
     )
 
 
 @router.get("/lojistas/documentacao")
-def documentacao(request: Request):
+def documentacao(request: Request, usuario=Depends(usuario_opcional)):
     base = str(request.base_url).rstrip("/")
-    return templates.TemplateResponse(request, "documentacao.html", {"base": base})
+    return templates.TemplateResponse(request, "documentacao.html", {"base": base, "usuario": usuario})
