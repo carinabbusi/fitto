@@ -1,0 +1,79 @@
+{% extends "_site.html" %}
+{% set pagina = 'docs' %}
+{% block titulo %}Documentação da API · Fitto{% endblock %}
+{% block site %}
+<div class="docs">
+  <aside>
+    <b>PRIMEIROS PASSOS</b>
+    <a href="#visao-geral">Visão geral</a>
+    <a href="#uso">Boas práticas</a>
+    <b>ENDPOINTS</b>
+    <a href="#consultar" style="color:var(--ink);font-weight:500">GET medidas por código</a>
+    <a href="#erros">Códigos de resposta</a>
+    <b>FERRAMENTAS</b>
+    <a href="/docs">Testar no Swagger ↗</a>
+  </aside>
+  <main>
+    <h1 id="visao-geral">Documentação da API</h1>
+    <p class="sub" style="font-size:16px">A API do Fitto é pública e somente leitura. Sua loja pede o código Fitto à cliente e consulta as medidas para sugerir o tamanho certo.</p>
+    <ul style="margin-top:14px">
+      <li>Base URL: <code>{{ base }}/api/v1</code></li>
+      <li>Formato: JSON, medidas em centímetros</li>
+      <li>Sem dados pessoais: a resposta nunca traz nome ou e-mail</li>
+    </ul>
+
+    <h2 id="consultar">Consultar medidas por código</h2>
+    <div class="metodo"><span class="tag">GET</span><code>/api/v1/medidas/{codigo}</code></div>
+    <table class="tab">
+      <tr><th>Parâmetro</th><th>Tipo</th><th>Descrição</th></tr>
+      <tr><td>codigo</td><td>texto, 8 caracteres</td><td>Código Fitto informado pela cliente (letras maiúsculas e números)</td></tr>
+    </table>
+    <div class="colunas" style="margin-top:20px">
+      <div>
+        <div class="rotulo-sec" style="margin-bottom:8px">Requisição</div>
+<pre>curl {{ base }}/api/v1/medidas/K7M2X9QA</pre>
+        <div class="rotulo-sec" style="margin:18px 0 8px">JavaScript</div>
+<pre>const resposta = await fetch(
+  "{{ base }}/api/v1/medidas/" + codigo
+);
+if (resposta.ok) {
+  const dados = await resposta.json();
+  sugerirTamanho(dados.medidas);
+}</pre>
+      </div>
+      <div>
+        <div class="rotulo-sec" style="margin-bottom:8px">Resposta 200</div>
+<pre>{
+  <span class="k">"codigo"</span>: "K7M2X9QA",
+  <span class="k">"unidade"</span>: "cm",
+  <span class="k">"medidas"</span>: {
+    <span class="k">"busto"</span>: 92.0,
+    <span class="k">"torax"</span>: 88.0,
+    <span class="k">"cintura"</span>: 70.0,
+    <span class="k">"quadril"</span>: 100.0,
+    <span class="k">"coxa"</span>: 56.0,
+    <span class="k">"calcado"</span>: 37
+  },
+  <span class="k">"atualizado_em"</span>: "2026-12-01T14:02:00Z"
+}</pre>
+      </div>
+    </div>
+
+    <h2 id="erros">Códigos de resposta</h2>
+    <table class="tab">
+      <tr><th>Status</th><th>Quando acontece</th></tr>
+      <tr><td><span class="tag">200</span></td><td>Código válido. Retorna as medidas.</td></tr>
+      <tr><td><span class="tag erro">404</span></td><td>Código não encontrado, substituído por um novo ou com as medidas excluídas.</td></tr>
+      <tr><td><span class="tag erro">422</span></td><td>Código com formato inválido (diferente de 8 caracteres).</td></tr>
+    </table>
+
+    <h2 id="uso">Boas práticas</h2>
+    <ul>
+      <li>Consulte a API no momento da compra e não guarde as medidas por mais tempo do que o necessário.</li>
+      <li>Se a resposta for 404, peça à cliente para conferir o código no app do Fitto.</li>
+      <li>A cliente pode trocar o código a qualquer momento. Por isso, nunca use o código como identificador fixo.</li>
+    </ul>
+    <a href="/docs" class="btn" style="width:auto;display:inline-flex;padding:0 26px;margin-top:30px">Testar no Swagger</a>
+  </main>
+</div>
+{% endblock %}

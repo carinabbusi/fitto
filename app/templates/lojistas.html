@@ -1,0 +1,50 @@
+{% extends "_site.html" %}
+{% set pagina = 'portal' %}
+{% block titulo %}Fitto para lojistas{% endblock %}
+{% block site %}
+<div class="portal">
+  <section class="esq">
+    <div class="rotulo-sec" style="color:var(--mu)">Menos trocas, mais vendas</div>
+    <h1>Ajude suas clientes a acertar o tamanho de primeira.</h1>
+    <p class="sub" style="font-size:17px;margin-top:16px">Com o código Fitto, você recebe as medidas da cliente na hora da compra, sem pedir que ela meça tudo de novo.</p>
+    <div class="passos">
+      <div class="passo"><div class="num">1</div><div><b>A cliente informa o código</b><p>Um campo "Código Fitto" na página do produto ou no checkout.</p></div></div>
+      <div class="passo"><div class="num">2</div><div><b>Sua loja recebe as medidas</b><p>Busto, tórax, cintura, quadril, coxa e calçado. Nunca nome ou e-mail.</p></div></div>
+      <div class="passo"><div class="num">3</div><div><b>Você indica o tamanho certo</b><p>Compare com a sua tabela de medidas e mostre a sugestão para a cliente.</p></div></div>
+    </div>
+  </section>
+  <section class="dir" id="testar">
+    <div class="rotulo-sec">Teste um código</div>
+    <form class="busca" method="get" action="/lojistas#testar">
+      <input name="codigo" value="{{ codigo }}" maxlength="8" placeholder="K7M2X9QA" aria-label="Código Fitto" autocomplete="off">
+      <button class="btn" type="submit">Consultar</button>
+    </form>
+    {% if erro %}<div class="alerta erro">{{ erro }}</div>{% endif %}
+    {% if resultado %}
+    <div class="resultado">
+      {{ silhueta(resultado, altura=200) }}
+      <div style="flex:1;width:100%">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
+          <span class="rotulo-sec">Medidas da cliente</span>
+          <span style="font-size:12px;color:var(--mu)">Atualizadas em {{ resultado.atualizado_em.strftime('%d/%m/%Y') }}</span>
+        </div>
+        <div class="medidas-grade" style="margin-top:8px">
+          <div class="medida"><small>Busto</small><b>{{ resultado.busto_cm|cm }} cm</b></div>
+          <div class="medida"><small>Tórax</small><b>{{ resultado.torax_cm|cm }} cm</b></div>
+          <div class="medida"><small>Cintura</small><b>{{ resultado.cintura_cm|cm }} cm</b></div>
+          <div class="medida"><small>Quadril</small><b>{{ resultado.quadril_cm|cm }} cm</b></div>
+          <div class="medida"><small>Coxa</small><b>{{ resultado.coxa_cm|cm }} cm</b></div>
+          <div class="medida"><small>Calçado</small><b>{{ resultado.numero_calcado }}</b></div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+    <p class="nota">Código inválido ou excluído? Aparece o aviso "Código não encontrado".</p>
+    <div class="espaco" style="min-height:40px"></div>
+    <div class="dev">
+      <div><b style="font-weight:500">É desenvolvedor?</b><p class="sub" style="font-size:14px">Integre a API em poucos minutos com a documentação completa.</p></div>
+      <a href="/lojistas/documentacao" class="btn contorno">Ver documentação</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

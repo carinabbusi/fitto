@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block corpo %}
+<div class="site">
+  <header class="site-topo">
+    <a href="/lojistas" class="marca"><img src="{{ url_for('static', path='img/logo.svg') }}" alt="Fitto" style="height:26px"><span>PARA LOJISTAS</span></a>
+    <nav>
+      <a href="/lojistas" class="{{ 'ativo' if pagina == 'portal' }}">COMO FUNCIONA</a>
+      <a href="/lojistas#testar">TESTAR UM CÓDIGO</a>
+      <a href="/lojistas/documentacao" class="{{ 'ativo' if pagina == 'docs' }}">PARA DESENVOLVEDORES</a>
+    </nav>
+  </header>
+  {% block site %}{% endblock %}
+</div>
+{% endblock %}
