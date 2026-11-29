@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block corpo %}
+<div class="app dark boas-vindas">
+  <div class="centro">
+    <img src="{{ url_for('static', path='img/manequim.svg') }}" alt="" style="height:300px">
+    <img src="{{ url_for('static', path='img/logo-branco.svg') }}" alt="Fitto" class="logo-grande">
+    <p class="slogan">SEU TAMANHO CERTO,<br>EM QUALQUER LOJA</p>
+  </div>
+  {% if request.query_params.get('conta_excluida') %}
+  <p class="sub" style="text-align:center;color:#bdbdbd;margin-bottom:10px">Sua conta e seus dados foram excluídos.</p>
+  {% endif %}
+  <a href="/cadastro" class="btn branco">Criar minha conta</a>
+  <a href="/login" class="btn contorno-branco">Entrar</a>
+  <p class="rodape-link">É lojista? <a href="/lojistas">Conheça a API</a></p>
+</div>
+{% endblock %}

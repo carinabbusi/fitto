@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_campos.html" import campo %}
+{% block titulo %}Criar conta · Fitto{% endblock %}
+{% block corpo %}
+<div class="app">
+  <div class="topo-simples">
+    <a href="/" class="voltar" aria-label="Voltar">←</a>
+    <img src="{{ url_for('static', path='img/logo.svg') }}" alt="Fitto" class="logo">
+    <span style="width:24px"></span>
+  </div>
+  <form method="post" action="/cadastro" class="conteudo" novalidate>
+    <h1>Criar conta</h1>
+    <p class="sub">Leva menos de um minuto.</p>
+    {{ campo("nome", "Nome completo", valor=dados.nome or "", erro=erros.nome, extra='autocomplete="name" required') }}
+    {{ campo("email", "E-mail", tipo="email", valor=dados.email or "", erro=erros.email, extra='autocomplete="email" required') }}
+    {{ campo("senha", "Senha", tipo="password", erro=erros.senha, extra='autocomplete="new-password" minlength="8" required', mostrar=True) }}
+    {% if not erros.senha %}<div class="msg-ok">Mínimo de 8 caracteres</div>{% endif %}
+    {{ campo("confirmar_senha", "Confirmar senha", tipo="password", erro=erros.confirmar_senha, extra='autocomplete="new-password" required') }}
+    <label class="check"><input type="checkbox" name="termos" value="true" {{ 'checked' if dados.termos }}> <span>Aceito os Termos de Uso e a Política de Privacidade (LGPD).</span></label>
+    {% if erros.termos %}<div class="msg-erro">{{ erros.termos }}</div>{% endif %}
+    <label class="check"><input type="checkbox" name="consentimento" value="true" {{ 'checked' if dados.consentimento }}> <span>Permito o uso anônimo das minhas medidas para estatísticas (opcional).</span></label>
+    <button class="btn" type="submit">Criar conta</button>
+    <p class="rodape-link">Já tem conta? <a href="/login">Entrar</a></p>
+  </form>
+</div>
+{% endblock %}

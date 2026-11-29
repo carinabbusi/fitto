@@ -1,0 +1,11 @@
+{% macro campo(nome, rotulo, tipo="text", valor="", erro=None, extra="", unidade=None, id=None, mostrar=False) %}
+<div class="campo{{ ' erro' if erro }}">
+  <label for="{{ id or nome }}">{{ rotulo }}</label>
+  <div class="entrada">
+    <input id="{{ id or nome }}" name="{{ nome }}" type="{{ tipo }}" value="{{ valor }}" {{ extra|safe }}>
+    {% if unidade %}<span class="unidade">{{ unidade }}</span>{% endif %}
+    {% if mostrar %}<button type="button" class="link" style="font-size:11px" data-mostrar-senha="{{ id or nome }}">MOSTRAR</button>{% endif %}
+  </div>
+  {% if erro %}<div class="msg-erro">{{ erro }}</div>{% endif %}
+</div>
+{% endmacro %}

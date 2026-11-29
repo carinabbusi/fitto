@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_campos.html" import campo %}
+{% block titulo %}Entrar · Fitto{% endblock %}
+{% block corpo %}
+<div class="app">
+  <form method="post" action="/login" class="conteudo" style="padding-top:44px" novalidate>
+    <a href="/" style="align-self:center"><img src="{{ url_for('static', path='img/logo.svg') }}" alt="Fitto" class="logo-grande"></a>
+    <h1 style="margin-top:56px">Bem-vinda de volta</h1>
+    <p class="sub">Entre para ver suas medidas e seu código.</p>
+    {% if request.query_params.get('saiu') %}<div class="alerta ok">Você saiu da sua conta.</div>{% endif %}
+    {{ campo("email", "E-mail", tipo="email", valor=email, erro=" " if erro else None, extra='autocomplete="email" required') }}
+    {{ campo("senha", "Senha", tipo="password", erro=" " if erro else None, extra='autocomplete="current-password" required', mostrar=True) }}
+    {% if erro %}<div class="msg-erro">{{ erro }}</div>{% endif %}
+    <button class="btn" type="submit">Entrar</button>
+    <div class="espaco"></div>
+    <p class="rodape-link">Ainda não tem conta? <a href="/cadastro">Criar conta</a></p>
+  </form>
+</div>
+{% endblock %}

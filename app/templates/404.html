@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Página não encontrada · Fitto{% endblock %}
+{% block corpo %}
+<div class="app">
+  <div class="conteudo" style="justify-content:center;align-items:center;text-align:center">
+    <img src="{{ url_for('static', path='img/logo.svg') }}" alt="Fitto" class="logo-grande">
+    <h1>Página não encontrada</h1>
+    <p class="sub">O endereço pode ter mudado.</p>
+    <a href="/" class="btn" style="max-width:240px">Ir para o início</a>
+  </div>
+</div>
+{% endblock %}
